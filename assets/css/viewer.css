@@ -1,0 +1,61 @@
+:root {
+  --sidebar-width: 320px;
+  --toolbar-height: 62px;
+  --bg: #e9edf3;
+  --panel: #ffffff;
+  --line: #d8dee8;
+  --text: #172033;
+  --muted: #647085;
+  --accent: #2563eb;
+  --sidebar-bg: #111827;
+  --sidebar-text: #e5e7eb;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; font-family: Arial, 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif; color: var(--text); background: var(--bg); }
+.app { display: grid; grid-template-columns: var(--sidebar-width) 1fr; height: 100vh; }
+.sidebar { min-width: 0; background: var(--sidebar-bg); color: var(--sidebar-text); display: flex; flex-direction: column; }
+.brand { padding: 18px 18px 14px; border-bottom: 1px solid rgba(255,255,255,.12); }
+.brand h1 { margin: 0; font-size: 17px; line-height: 1.35; font-weight: 700; }
+.brand p { margin: 6px 0 0; font-size: 12px; color: #9ca3af; line-height: 1.45; }
+.search { padding: 12px; border-bottom: 1px solid rgba(255,255,255,.08); }
+.search input { width: 100%; height: 36px; border: 1px solid rgba(255,255,255,.18); background: #0b1220; color: #fff; border-radius: 8px; padding: 0 11px; outline: none; }
+.search input::placeholder { color: #7d8796; }
+.menu { overflow: auto; padding: 8px; }
+.group-title { padding: 14px 10px 6px; font-size: 11px; color: #9ca3af; text-transform: uppercase; letter-spacing: .04em; }
+.menu button { width: 100%; border: 0; text-align: left; color: #d1d5db; background: transparent; border-radius: 8px; padding: 9px 10px; cursor: pointer; font-size: 13px; line-height: 1.35; display: block; }
+.menu button:hover { background: rgba(255,255,255,.08); color: #fff; }
+.menu button.active { background: var(--accent); color: #fff; }
+.main { min-width: 0; display: flex; flex-direction: column; height: 100vh; }
+.toolbar { min-height: var(--toolbar-height); display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 16px; border-bottom: 1px solid var(--line); background: var(--panel); }
+.current { min-width: 0; }
+.current strong { display: block; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.current span { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; }
+.controls { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
+.controls button, .controls a { border: 1px solid var(--line); background: #fff; color: var(--text); border-radius: 8px; min-height: 34px; padding: 0 11px; cursor: pointer; font-size: 13px; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
+.controls button.active { background: #111827; color: #fff; border-color: #111827; }
+.stage { flex: 1; overflow: auto; padding: 24px; display: flex; justify-content: center; align-items: flex-start; }
+.device { background: #fff; border: 1px solid #cfd6e2; box-shadow: 0 12px 30px rgba(15,23,42,.16); overflow: hidden; transition: width .15s ease, height .15s ease, border-radius .15s ease; }
+.device iframe { width: 100%; height: 100%; border: 0; display: block; background: #fff; }
+.device.desktop { width: 1440px; height: 900px; }
+.device.tablet { width: 820px; height: 1180px; border-radius: 18px; }
+.device.mobile { width: 390px; height: 844px; border-radius: 24px; }
+.device.fit { width: 100%; height: 100%; }
+.device.original { width: min(100%, var(--page-width, 1440px)); height: min(100%, var(--page-height, 900px)); }
+.empty { color: var(--muted); padding: 32px; }
+@media (max-width: 900px) {
+  :root { --sidebar-width: 230px; }
+  .toolbar { align-items: flex-start; height: auto; flex-direction: column; }
+  .stage { padding: 12px; }
+}
+
+
+/* scroll-fix-2026-05: 좌측 메뉴가 길어질 때 사이드바 내부에서만 스크롤 */
+.app { height: 100vh; min-height: 0; overflow: hidden; }
+.sidebar { height: 100vh; min-height: 0; overflow: hidden; }
+.brand, .search { flex: 0 0 auto; }
+.menu { flex: 1 1 auto; min-height: 0; overflow-y: auto; overflow-x: hidden; padding-bottom: 18px; }
+.main { min-height: 0; overflow: hidden; }
+.stage { min-height: 0; }
+.menu::-webkit-scrollbar { width: 8px; }
+.menu::-webkit-scrollbar-thumb { background: rgba(255,255,255,.28); border-radius: 8px; }
+.menu::-webkit-scrollbar-track { background: transparent; }

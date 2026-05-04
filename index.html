@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>화면 퍼블리싱 뷰어 템플릿</title>
+  <link rel="stylesheet" href="assets/css/viewer.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <h1 id="brandTitle">화면 퍼블리싱 뷰어</h1>
+        <p id="brandSubtitle">좌측 메뉴에서 화면을 선택하세요.</p>
+      </div>
+      <div class="search"><input id="search" type="search" placeholder="화면명 검색"></div>
+      <nav id="menu" class="menu" aria-label="화면 목록"></nav>
+    </aside>
+    <main class="main">
+      <header class="toolbar">
+        <div class="current">
+          <strong id="currentTitle">선택된 화면 없음</strong>
+          <span id="currentMeta">-</span>
+        </div>
+        <div class="controls">
+          <span id="modeButtons" class="controls"></span>
+          <a id="openLink" href="#" target="_blank" rel="noopener">새 창</a>
+        </div>
+      </header>
+      <section class="stage">
+        <div id="device" class="device desktop" style="--page-width:1440px; --page-height:900px;">
+          <iframe id="previewFrame" title="선택 화면" src="about:blank"></iframe>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="config.js"></script>
+  <script src="assets/js/viewer.js"></script>
+</body>
+</html>
